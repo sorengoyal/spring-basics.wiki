@@ -7,3 +7,6 @@ Solution: Lower the Java runtime by going to Preferences -> Build, Execution, De
 
 ## Spring
 Link to a fully implemented application - https://github.com/scaleracademy/taskmanager_spring_java
+
+## App Architecture
+https://medium.com/sahibinden-technology/package-by-layer-vs-package-by-feature-7e89cde2ae3a
