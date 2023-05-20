@@ -12,3 +12,27 @@ GRANT ALL ON SCHEMA public TO admin # Only for PostgresSQL 15 Ref: (https://www.
 ```
 
 
+# Commands
+#### Connect to a database 'db' as a user 'user'
+\c db user
+
+#### list all tables (relations)
+\dt
+
+#### list all databases
+\l
+
+#### PostGIS
+Setup - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.PostGIS.html
+#### Commands
+```sql
+CREATE TABLE GeoTest(id SERIAL PRIMARY KEY, geom geometry(POLYGON));
+
+INSERT INTO geotest (id, geom)
+VALUES (1, ST_GeomFromGeoJSON('{"type":"Polygon","coordinates":[[[10.0,10.0],[12.0,12.0],[13.0,13.0],[10.0,10.0]]]}'));
+
+SELECT id,  ST_AsText(geom) as geom FROM GeoTest
+```
+
+
+
