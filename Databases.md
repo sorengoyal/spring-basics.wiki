@@ -12,7 +12,7 @@ GRANT ALL ON SCHEMA public TO admin # Only for PostgresSQL 15 Ref: (https://www.
 ```
 
 
-# Commands
+### Commands
 #### Connect to a database 'db' as a user 'user'
 \c db user
 
@@ -34,5 +34,25 @@ VALUES (1, ST_GeomFromGeoJSON('{"type":"Polygon","coordinates":[[[10.0,10.0],[12
 SELECT id,  ST_AsText(geom) as geom FROM GeoTest
 ```
 
+## MYSQL
 
+To login
 
+```
+mysql -u root # if root has no password
+mysql -u root -p # if root has password
+```
+
+### Commands
+```sql
+CREATE DATABASE blog
+CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'mypassword'
+GRANT ALL PRIVILEGES ON blog.'*' TO 'myuser'@'localhost'
+
+mysql blog -u blog 
+
+```
+
+Differences from PostgresSQL
+1. port is 3306
+2. 
