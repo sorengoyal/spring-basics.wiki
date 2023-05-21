@@ -10,11 +10,6 @@ Other option can be to store the context on the client.
 
 # Authentication
 
-
-
-
-# Authorization
-
 Client side Tokens
 jwt tokens- https://jwt.io/
 HS256 - HMAC of SHA256 - which is the algorithm to sign the token
@@ -55,4 +50,22 @@ Pros/Cons
 2. Crypto tokens use more CPU as compared to SST.
 3. Crypto token incur lower latency for validation.
 4. SST tokens can be invalidated easily.
+
+# Authorizationx
+
+# Password Encryption
+### BCrypt Algorithm
+```
+def encode(password):
+    nonce = generateRandomString(10) # (nonce is random string, fixed length, not reused)
+    encoded_password = Hash(password + nonce, 20) + nonce # This is also called salting
+    return encoded_password
+'''
+Salting is done to prevent rainbow table attacks. Rainbow table is a table of hashes mapped to the original string. If we can access a DB that has password, we can look up the hashes and determine the original string.
+'''
+
+def validate(value, encoded_password):
+    nonce = encoded_password[20:]
+    encoded_value = Hash(value + nonce, 20) + nonce
+    return encoded_value == encoded_password
 
