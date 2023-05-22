@@ -23,6 +23,10 @@ Properties of signature
 3. will different if data changes
 4. not possible to spoof the signature.
 
+Ref:
+- https://www.baeldung.com/spring-security-oauth-jwt
+- https://www.toptal.com/spring/spring-security-tutorial
+- https://www.javainuse.com/spring/boot-jwt
 
 Sequence diagram
 1. Client enters username, password
